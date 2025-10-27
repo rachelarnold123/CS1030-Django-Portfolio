@@ -31,3 +31,13 @@ class Student(models.Model):
     # add a "View on Site" button to the model's record editing screens in the Admin site
     def get_absolute_url(self):
         return reverse('student-detail', args=[str(self.id)])
+
+class Portfolio(models.Model):
+    title = models.CharField(max_length=200)
+    contact_email = models.CharField("Point of Contact Email", max_length=200)
+    about = models.CharField(max_length=500, blank=True, null=True)
+    is_active = models.BooleanField(default=False)
+
+class Project(models.Model):
+    title = models.CharField(max_length=200)
+    description = models.CharField(max_length=500)
